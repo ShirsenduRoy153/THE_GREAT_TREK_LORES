@@ -85,7 +85,17 @@ Fetch public profile of a trekker.
     }
   ],
   "trekHistory": [
-    { "trekName": "Hampta Pass", "startDate": "2024-06-12", "endDate": "2024-06-17" }
+    {
+      "id": "uuid-trek-1",
+      "trekName": "Kedarkantha Winter Peak",
+      "location": "Sankri, Uttarakhand",
+      "startDate": "2024-12-10",
+      "endDate": "2024-12-15",
+      "altitudeFt": 12500,
+      "highlightPhotoUrl": "https://images.unsplash.com/.../summit.jpg",
+      "instagramUrl": "https://www.instagram.com/reel/C8qY12345/",
+      "description": "Summited in knee-deep snow at sunrise. 360 view of Swargarohini."
+    }
   ]
 }
 ```
@@ -94,6 +104,29 @@ Fetch public profile of a trekker.
 ### `PUT /api/users/me/profile`
 Update own profile details (displayName, profilePhotoUrl, coverPhotoUrl, location, occupation, bio, trekkingExperienceLevel).
 * **Access:** Authenticated (Self)
+
+### `POST /api/users/me/trek-history`
+Log a conquered mountain trek lore (1 highlight photo + story + linked Instagram reel).
+* **Access:** Authenticated (Self)
+* **Request Body:**
+```json
+{
+  "trekName": "Hampta Pass & Chandratal Crossover",
+  "location": "Manali / Spiti, Himachal Pradesh",
+  "startDate": "2023-07-12",
+  "endDate": "2023-07-17",
+  "altitudeFt": 14100,
+  "highlightPhotoUrl": "https://images.unsplash.com/.../lake.jpg",
+  "instagramUrl": "https://www.instagram.com/reel/Cx9AbCdEfGh/",
+  "description": "Dramatic crossover from green Kullu valleys to barren lunar Spiti."
+}
+```
+* **Response (201 Created):** `TrekHistoryDto`
+
+### `DELETE /api/users/me/trek-history/{trekId}`
+Delete a logged trek lore entry.
+* **Access:** Authenticated (Self)
+* **Response (200 OK)`
 
 ### `POST /api/users/me/showcase-photos`
 Add a curated summit/trail showcase photo (enforces max 6 limit).

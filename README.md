@@ -20,12 +20,23 @@ Built specifically as a **zero-cost, permanently live portfolio MVP**.
 
 ## 🏔️ Core Platform Features
 
-1. **Dual Profile Archetypes:**
-   - **Trekker Profile (Solo & Companion):** Mountain cover banner, experience rings (`BEGINNER` $\rightarrow$ `EXPERT`), 5–6 curated summit showcase photos with full-screen lightbox, and linked Instagram Reels/Posts feed for zero-cloud-cost authentic mountain stories.
-   - **Dedicated Organizer Profile (Mountain Agencies):** Government & IMF verified badges, alpine trust metrics (summits, years operating, ratings), certified mountain guides roster, 4-season fleet & safety gear inventory, and active departure schedules.
-2. **Companion Groups & Date Matching:** Solo trekkers organize groups with date flexibility and auto-match with overlapping departures.
-3. **Dual-Room Chat & WebSocket:** Isolated companion planning room (`MAIN_GROUP`) vs organizer negotiation room (`ORGANIZER_DISCUSSION`).
-4. **Zero-Cost Architecture:** Free Vercel edge deployment, free Render container with 512MB RAM tuning, and serverless Neon PostgreSQL.
+1. **Gateway Landing Portal (`GatewayLanding.tsx`):**
+   - High-impact dual portal bifurcating entry into **Trekker** (*Find Companions & Share Mountain Lores*) and **Organizer** (*Verified Agencies & Alpine Support*).
+   - Discrete top-right `[ 🔒 Admin Portal ]` button for elevated administrative moderation.
+   - Instant 1-click preview mode allowing guests to explore squads and agencies without forced upfront sign-in.
+2. **Dedicated Trekker Lore Book (`TrekkerLorePage.tsx`):**
+   - The primary post-login dashboard for trekkers.
+   - **Zero-Storage Mountain Lore Feed:** For every completed trek, users log **1 highlight photo + altitude + personal trail story + linked Instagram reel/album**. Solves video storage costs permanently while delivering deep authentic social proof.
+   - Mountain cover banner, avatar with dynamic experience rings (`BEGINNER` $\rightarrow$ `EXPERT`), and 5–6 curated summit showcase gallery.
+3. **Dedicated Organizer Business Portal (`OrganizerBusinessPage.tsx`):**
+   - Professional agency operations dashboard featuring IMF & State Tourism verified badges, registered license numbers, and emergency helplines.
+   - Trust metrics: Rating score, verified review count, summits led, and years operating.
+   - Four dedicated operating workspaces: *Active Packages & Departures*, *Certified Guide Team*, *Safety Fleet & 4-Season Tents*, and *Incoming Squad Inquiries*.
+4. **Companion Squads & Matchmaker:** Solo trekkers organize squads with date flexibility (±3 days) and auto-match with overlapping organizer departures.
+5. **Dual-Room Chat & WebSocket Isolation:**
+   - **`MAIN_GROUP` room:** Auto-provisioned for each companion squad. Restricted strictly to accepted trekker companions; organizers are completely locked out.
+   - **`ORGANIZER_DISCUSSION` room:** Auto-provisioned when a matchmaking connection between a group and an agency is accepted to finalize pickup, tents, and pricing transparently.
+6. **100% Zero-Cost Architecture:** Free Vercel edge deployment, free Render container with 512MB RAM tuning, and serverless Neon PostgreSQL.
 
 ---
 

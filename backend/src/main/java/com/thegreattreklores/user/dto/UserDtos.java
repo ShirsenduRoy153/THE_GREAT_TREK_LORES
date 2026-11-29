@@ -124,6 +124,9 @@ public class UserDtos {
         private String location;
         private LocalDate startDate;
         private LocalDate endDate;
+        private Integer altitudeFt;
+        private String highlightPhotoUrl;
+        private String instagramUrl;
         private String description;
     }
 
@@ -136,6 +139,9 @@ public class UserDtos {
         private String location;
         private LocalDate startDate;
         private LocalDate endDate;
+        private Integer altitudeFt;
+        private String highlightPhotoUrl;
+        private String instagramUrl;
         private String description;
     }
 }

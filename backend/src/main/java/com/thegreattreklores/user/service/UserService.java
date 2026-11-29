@@ -70,6 +70,9 @@ public class UserService {
                         .location(t.getLocation())
                         .startDate(t.getStartDate())
                         .endDate(t.getEndDate())
+                        .altitudeFt(t.getAltitudeFt())
+                        .highlightPhotoUrl(t.getHighlightPhotoUrl())
+                        .instagramUrl(t.getInstagramUrl())
                         .description(t.getDescription())
                         .build())
                 .collect(Collectors.toList());
@@ -190,6 +193,9 @@ public class UserService {
                 .location(request.getLocation())
                 .startDate(request.getStartDate())
                 .endDate(request.getEndDate())
+                .altitudeFt(request.getAltitudeFt())
+                .highlightPhotoUrl(request.getHighlightPhotoUrl())
+                .instagramUrl(request.getInstagramUrl())
                 .description(request.getDescription())
                 .build();
 
@@ -201,8 +207,23 @@ public class UserService {
                 .location(trek.getLocation())
                 .startDate(trek.getStartDate())
                 .endDate(trek.getEndDate())
+                .altitudeFt(trek.getAltitudeFt())
+                .highlightPhotoUrl(trek.getHighlightPhotoUrl())
+                .instagramUrl(trek.getInstagramUrl())
                 .description(trek.getDescription())
                 .build();
+    }
+
+    @Transactional
+    public void deleteTrekHistory(UUID userId, UUID trekId) {
+        UserTrekHistory trek = trekHistoryRepository.findById(trekId)
+                .orElseThrow(() -> new IllegalArgumentException("Trek history entry not found"));
+
+        if (!trek.getUser().getId().equals(userId)) {
+            throw new SecurityException("Unauthorized to delete this trek record");
+        }
+
+        trekHistoryRepository.delete(trek);
     }
 
     @Transactional

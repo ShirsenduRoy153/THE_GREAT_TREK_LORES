@@ -100,8 +100,9 @@ public class DataInitializer implements CommandLineRunner {
     @Transactional
     public void run(String... args) {
         if (userRepository.findByEmail("trekker@demo.com").isPresent()) {
-            log.info("Demo database already initialized. Checking organizer profile data enrichment...");
+            log.info("Demo database already initialized. Checking profile data enrichment...");
             organizerRepository.findAll().forEach(this::enrichExistingOrganizer);
+            enrichExistingTrekHistory();
             return;
         }
 
@@ -224,16 +225,34 @@ public class DataInitializer implements CommandLineRunner {
                 .location("Sankri, Uttarakhand")
                 .startDate(LocalDate.of(2024, 12, 10))
                 .endDate(LocalDate.of(2024, 12, 15))
-                .description("Summited in knee-deep snow at sunrise. 12,500 ft elevation.")
+                .altitudeFt(12500)
+                .highlightPhotoUrl("https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=80")
+                .instagramUrl("https://www.instagram.com/reel/C8qY12345/")
+                .description("Pushed through knee-deep snow at 4 AM from basecamp in -7°C blizzard. The 360° sunrise view of Swargarohini and Bandarpoonch made every step worth it.")
                 .build());
 
         userTrekHistoryRepository.save(UserTrekHistory.builder()
                 .user(trekker)
-                .trekName("Roopkund Lake Expedition")
+                .trekName("Hampta Pass & Chandratal Crossover")
+                .location("Manali / Spiti, Himachal Pradesh")
+                .startDate(LocalDate.of(2023, 7, 12))
+                .endDate(LocalDate.of(2023, 7, 17))
+                .altitudeFt(14100)
+                .highlightPhotoUrl("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80")
+                .instagramUrl("https://www.instagram.com/reel/Cx9AbCdEfGh/")
+                .description("Dramatic crossover from Kullu's lush pine forests to the barren lunar landscape of Spiti. Camped by the turquoise crescent of Chandratal under milky way skies.")
+                .build());
+
+        userTrekHistoryRepository.save(UserTrekHistory.builder()
+                .user(trekker)
+                .trekName("Roopkund Mystery Lake Expedition")
                 .location("Lohajung, Uttarakhand")
-                .startDate(LocalDate.of(2023, 9, 15))
-                .endDate(LocalDate.of(2023, 9, 23))
-                .description("High altitude mystery lake at 15,750 ft.")
+                .startDate(LocalDate.of(2022, 9, 15))
+                .endDate(LocalDate.of(2022, 9, 23))
+                .altitudeFt(15750)
+                .highlightPhotoUrl("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80")
+                .instagramUrl("https://www.instagram.com/p/C6zX98765/")
+                .description("Traversed Ali and Bedni Bugyal meadows under Mt. Trishul. High altitude alpine conditions with crystal blue tarn and skeletal ridges.")
                 .build());
 
         userTrekHistoryRepository.save(UserTrekHistory.builder()
@@ -242,7 +261,10 @@ public class DataInitializer implements CommandLineRunner {
                 .location("Dharamshala, Himachal Pradesh")
                 .startDate(LocalDate.of(2024, 5, 1))
                 .endDate(LocalDate.of(2024, 5, 3))
-                .description("Beautiful ridge camp under the Dhauladhar peaks.")
+                .altitudeFt(9350)
+                .highlightPhotoUrl("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80")
+                .instagramUrl("https://www.instagram.com/reel/C5bA43210/")
+                .description("Beautiful ridge camp under the snowline of the Dhauladhar peaks with fellow weekend backpackers.")
                 .build());
 
         // 3b. Showcase Photos (5-6 Curated Best Summit Highlights)
@@ -631,6 +653,30 @@ public class DataInitializer implements CommandLineRunner {
             }
             seedOrganizerDetails(organizer);
         }
+    }
+
+    private void enrichExistingTrekHistory() {
+        userTrekHistoryRepository.findAll().forEach(trek -> {
+            if (trek.getHighlightPhotoUrl() == null) {
+                if (trek.getTrekName().contains("Kedarkantha")) {
+                    trek.setAltitudeFt(12500);
+                    trek.setHighlightPhotoUrl("https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=80");
+                    trek.setInstagramUrl("https://www.instagram.com/reel/C8qY12345/");
+                    trek.setDescription("Pushed through knee-deep snow at 4 AM from basecamp in -7°C blizzard. The 360° sunrise view of Swargarohini and Bandarpoonch made every step worth it.");
+                } else if (trek.getTrekName().contains("Roopkund")) {
+                    trek.setAltitudeFt(15750);
+                    trek.setHighlightPhotoUrl("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80");
+                    trek.setInstagramUrl("https://www.instagram.com/p/C6zX98765/");
+                    trek.setDescription("Traversed Ali and Bedni Bugyal meadows under Mt. Trishul. High altitude alpine conditions with crystal blue tarn and skeletal ridges.");
+                } else {
+                    trek.setAltitudeFt(9350);
+                    trek.setHighlightPhotoUrl("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80");
+                    trek.setInstagramUrl("https://www.instagram.com/reel/C5bA43210/");
+                    trek.setDescription("Beautiful ridge camp under the snowline of the Dhauladhar peaks with fellow weekend backpackers.");
+                }
+                userTrekHistoryRepository.save(trek);
+            }
+        });
     }
 
     private void seedOrganizerDetails(Organizer organizer) {

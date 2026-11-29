@@ -6,17 +6,24 @@ import type { UserRole } from '../types/auth';
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialRole?: UserRole;
 }
 
-export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
+export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialRole }) => {
   const { login, register, quickDemoLogin } = useAuth();
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
-  const [role, setRole] = useState<UserRole>('USER');
+  const [role, setRole] = useState<UserRole>(initialRole || 'USER');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (initialRole) {
+      setRole(initialRole);
+    }
+  }, [initialRole]);
 
   if (!isOpen) return null;
 

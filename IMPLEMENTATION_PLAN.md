@@ -40,33 +40,42 @@
 
 ---
 
-### Phase 2: Authentication, Roles & Profile Management
+### Phase 2: Authentication, Roles, Gateway & Dedicated Profiles
 - [x] **Database Setup (Tables 1–6):**
   - [x] `users`: email, password hash, role (`USER`, `ORGANIZER`, `ADMIN`), status.
   - [x] `user_profiles`: display name, photo URL, cover photo URL, bio, trek level.
   - [x] `user_showcase_photos`: 5–6 curated summit & trail showcase photos (photo_url, caption, display_order).
   - [x] `user_instagram_posts`: linked Instagram reels / posts (post_url, caption, is_reel) for zero-cost story/reel sharing.
   - [x] `user_social_links`: platform, url, visibility (`PRIVATE`, `GROUP_MEMBERS`, `PUBLIC`).
-  - [x] `user_trek_history`: trek name, location, dates, achievements.
-- [x] **Backend Auth & Security:**
+  - [x] `user_trek_history`: trek lore logbook (trek_name, location, start/end dates, altitude_ft, highlight_photo_url, instagram_url, description).
+- [x] **Backend Auth & Endpoints:**
   - [x] Spring Security configuration with `JwtAuthenticationFilter`.
   - [x] Endpoints: `/api/auth/register`, `/api/auth/login`, `/api/auth/me`.
   - [x] BCrypt password hashing.
   - [x] Profile CRUD endpoints (`/api/users/me/profile`, `/api/users/{userId}/profile`).
+  - [x] Trek Lore logbook endpoints (`POST /api/users/me/trek-history`, `DELETE /api/users/me/trek-history/{trekId}`).
   - [x] Showcase photos endpoints (`POST /api/users/me/showcase-photos`, `DELETE /api/users/me/showcase-photos/{photoId}`).
   - [x] Instagram reels/posts endpoints (`POST /api/users/me/instagram-posts`, `DELETE /api/users/me/instagram-posts/{postId}`).
   - [x] Social links visibility enforcement on the backend.
-- [x] **Frontend Auth & Trekker Profile UI:**
-  - [x] Register & Login modal with input validation and role selector.
-  - [x] Instant 1-Click Demo Logins for recruiters (`Trekker`, `Organizer`, `Admin`).
-  - [x] JWT storage and Axios request interceptor.
-  - [x] User Profile Modal with Mountain Cover banner, avatar with experience ring, bio, and stats.
-  - [x] 4 Profile Tabs:
-    - [x] `SHOWCASE`: Curated 5–6 high-altitude summit photos with interactive Lightbox.
-    - [x] `REELS`: Linked Instagram Reels & Posts feed for zero-cloud-cost authentic trail stories.
-    - [x] `TREKS`: Verified trek history and privacy-controlled social links.
-    - [x] `EDIT`: Profile editor for cover photo, DP, bio, experience level, and social links.
-  - [x] Companion Inspection: Clickable companion avatars/names across group rosters opening full Trekker Profile.
+- [x] **Frontend Architecture & Design Workflows:**
+  - [x] **Gateway Landing Portal (`GatewayLanding.tsx`):**
+    - [x] Top-right discrete `[ 🔒 Admin Portal ]` button.
+    - [x] Dual split cards: **Trekker** ("Find Companions & Share Mountain Lores") vs **Organizer** ("Verified Agencies & Alpine Support").
+    - [x] Instant guest exploration mode for both roles + direct Sign In / Register buttons.
+    - [x] 1-Click Recruiter Persona Quick Previews.
+  - [x] **Dedicated "My Mountain Lore" Page (`TrekkerLorePage.tsx`):**
+    - [x] Primary home view upon trekker login.
+    - [x] Mountain Cover Banner + Avatar with dynamic experience ring + Alpine stats.
+    - [x] "Conquered Treks & Trail Lores" feed (1 highlight photo + story + linked Instagram reel per trek for zero cloud media costs).
+    - [x] "Log New Trek Lore" modal dialog and delete controls.
+    - [x] Curated 5–6 summit highlights strip.
+  - [x] **Dedicated Organizer Business Page (`OrganizerBusinessPage.tsx`):**
+    - [x] Primary home view upon agency login.
+    - [x] IMF & Government verified agency badges, license registration, emergency contacts.
+    - [x] Trust metrics bar: Rating, reviews, summits led, years operating.
+    - [x] 4 Tabs: Active Packages & Departures, Certified Guide Team, Safety Fleet & 4-Season Tents, and Accreditations.
+    - [x] Inquiries Inbox for reviewing formed companion group leads.
+  - [x] **Universal Companion Discovery:** Clicking any companion avatar in group rosters inspects their full Mountain Lore portfolio.
 
 ---
 

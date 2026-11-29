@@ -26,6 +26,9 @@ export interface TrekHistory {
   location?: string;
   startDate?: string;
   endDate?: string;
+  altitudeFt?: number;
+  highlightPhotoUrl?: string;
+  instagramUrl?: string;
   description?: string;
 }
 

@@ -77,6 +77,15 @@ public class UserController {
                 .body(ApiResponse.success("Trek history added", response));
     }
 
+    @DeleteMapping("/me/trek-history/{trekId}")
+    @Operation(summary = "Delete trek history", description = "Removes a trek history record from the user profile")
+    public ResponseEntity<ApiResponse<Void>> deleteTrekHistory(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @PathVariable UUID trekId) {
+        userService.deleteTrekHistory(currentUser.getId(), trekId);
+        return ResponseEntity.ok(ApiResponse.success("Trek history record removed", null));
+    }
+
     @PostMapping("/me/showcase-photos")
     @Operation(summary = "Add showcase photo", description = "Adds a summit or trail highlight photo to the profile (Max 6)")
     public ResponseEntity<ApiResponse<ShowcasePhotoDto>> addShowcasePhoto(

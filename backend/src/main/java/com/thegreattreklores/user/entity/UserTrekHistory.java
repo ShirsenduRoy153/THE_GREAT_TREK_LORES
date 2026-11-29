@@ -36,6 +36,15 @@ public class UserTrekHistory extends BaseEntity {
     @Column(name = "end_date")
     private LocalDate endDate;
 
+    @Column(name = "altitude_ft")
+    private Integer altitudeFt;
+
+    @Column(name = "highlight_photo_url", length = 500)
+    private String highlightPhotoUrl;
+
+    @Column(name = "instagram_url", length = 500)
+    private String instagramUrl;
+
     @Column(columnDefinition = "TEXT")
     private String description;
 }
