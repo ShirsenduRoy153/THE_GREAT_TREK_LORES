@@ -58,11 +58,14 @@
   - [x] Instagram reels/posts endpoints (`POST /api/users/me/instagram-posts`, `DELETE /api/users/me/instagram-posts/{postId}`).
   - [x] Social links visibility enforcement on the backend.
 - [x] **Frontend Architecture & Design Workflows:**
-  - [x] **Gateway Landing Portal (`GatewayLanding.tsx`):**
-    - [x] Top-right discrete `[ 🔒 Admin Portal ]` button.
-    - [x] Dual split cards: **Trekker** ("Find Companions & Share Mountain Lores") vs **Organizer** ("Verified Agencies & Alpine Support").
-    - [x] Instant guest exploration mode for both roles + direct Sign In / Register buttons.
-    - [x] 1-Click Recruiter Persona Quick Previews.
+  - [x] **Visual Gateway Landing Portal (`GatewayLanding.tsx`):**
+    - [x] Top header navigation: `[ 🔒 Admin ]`, `[ ⚡ Try Demo ]` (instant recruiter selector), `[ Sign In ]`, and `[ Sign Up ]`.
+    - [x] Hero section: Atmospheric panoramic mountain visual with prominent CTAs (`[ Join as Trekker ]`, `[ Register as Agency ]`, `[ 1-Click Instant Demo ]`).
+    - [x] Live Squads Ticker: Real-time ticker of forming companion squads with open slots.
+    - [x] Top Trending Summits: Featured treks (Kedarkantha, Hampta Pass, Roopkund) with altitude, duration, starting price, and active squad counts.
+    - [x] Real Community Mountain Lores: Conquered summits with 1 highlight photo, personal story, and direct Instagram reel links.
+    - [x] Verified Partner Organizations: Clean prestige trust showcase for registered agencies (Himalayan Escapes, Alpine Nomad with IMF & HP Tourism license badges, star ratings, and contact details).
+    - [x] Bottom Call to Action banner with instant registration and demo access.
   - [x] **Dedicated "My Mountain Lore" Page (`TrekkerLorePage.tsx`):**
     - [x] Primary home view upon trekker login.
     - [x] Mountain Cover Banner + Avatar with dynamic experience ring + Alpine stats.

@@ -48,6 +48,7 @@ export function App() {
   // Modal States
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authInitialRole, setAuthInitialRole] = useState<UserRole>('USER');
+  const [authInitialMode, setAuthInitialMode] = useState<'LOGIN' | 'REGISTER'>('LOGIN');
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [profileModalUserId, setProfileModalUserId] = useState<string | null>(null);
   const [createGroupModalOpen, setCreateGroupModalOpen] = useState(false);
@@ -99,24 +100,25 @@ export function App() {
     return (
       <>
         <GatewayLanding
-          onSelectRole={(role, action) => {
-            if (action === 'LOGIN') {
-              setAuthInitialRole(role === 'ORGANIZER' ? 'ORGANIZER' : 'USER');
-              setAuthModalOpen(true);
-            } else {
-              setGuestRole(role);
-              setCurrentView(role === 'ORGANIZER' ? 'AGENCY_OPS' : 'LORE');
-            }
-          }}
-          onAdminLogin={() => {
-            setAuthInitialRole('ADMIN');
+          onOpenAuth={(mode, role) => {
+            setAuthInitialMode(mode);
+            if (role) setAuthInitialRole(role);
             setAuthModalOpen(true);
+          }}
+          onExploreSquads={() => {
+            setGuestRole('TREKKER');
+            setCurrentView('SQUADS');
+          }}
+          onExploreAgencies={() => {
+            setGuestRole('TREKKER');
+            setCurrentView('AGENCIES');
           }}
         />
         <AuthModal
           isOpen={authModalOpen}
           onClose={() => setAuthModalOpen(false)}
           initialRole={authInitialRole}
+          initialMode={authInitialMode}
         />
       </>
     );
@@ -569,6 +571,7 @@ export function App() {
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         initialRole={authInitialRole}
+        initialMode={authInitialMode}
       />
       <ProfileModal
         isOpen={profileModalOpen}

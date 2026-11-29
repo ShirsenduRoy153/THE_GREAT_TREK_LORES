@@ -7,11 +7,12 @@ interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialRole?: UserRole;
+  initialMode?: 'LOGIN' | 'REGISTER';
 }
 
-export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialRole }) => {
+export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialRole, initialMode }) => {
   const { login, register, quickDemoLogin } = useAuth();
-  const [isRegister, setIsRegister] = useState(false);
+  const [isRegister, setIsRegister] = useState(initialMode === 'REGISTER');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -23,7 +24,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialRo
     if (initialRole) {
       setRole(initialRole);
     }
-  }, [initialRole]);
+    if (initialMode) {
+      setIsRegister(initialMode === 'REGISTER');
+    }
+  }, [initialRole, initialMode]);
 
   if (!isOpen) return null;
 

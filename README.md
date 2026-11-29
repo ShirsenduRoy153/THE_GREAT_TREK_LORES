@@ -20,10 +20,10 @@ Built specifically as a **zero-cost, permanently live portfolio MVP**.
 
 ## 🏔️ Core Platform Features
 
-1. **Gateway Landing Portal (`GatewayLanding.tsx`):**
-   - High-impact dual portal bifurcating entry into **Trekker** (*Find Companions & Share Mountain Lores*) and **Organizer** (*Verified Agencies & Alpine Support*).
-   - Discrete top-right `[ 🔒 Admin Portal ]` button for elevated administrative moderation.
-   - Instant 1-click preview mode allowing guests to explore squads and agencies without forced upfront sign-in.
+1. **Visual Gateway Landing Portal (`GatewayLanding.tsx`):**
+   - Immersive community landing featuring top trending summits (Kedarkantha, Hampta Pass, Roopkund), real trekker lores with linked Instagram reels, and registered IMF-verified partner agencies.
+   - Header navigation with quick actions: `[ 🔒 Admin ]`, `[ ⚡ Try Demo ]` (instant recruiter 1-click persona selector), `[ Sign In ]`, and `[ Sign Up ]`.
+   - Real-time live squads ticker showing open companion cohorts seeking fellow trekkers.
 2. **Dedicated Trekker Lore Book (`TrekkerLorePage.tsx`):**
    - The primary post-login dashboard for trekkers.
    - **Zero-Storage Mountain Lore Feed:** For every completed trek, users log **1 highlight photo + altitude + personal trail story + linked Instagram reel/album**. Solves video storage costs permanently while delivering deep authentic social proof.
