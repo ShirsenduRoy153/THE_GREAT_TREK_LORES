@@ -77,7 +77,12 @@ public class GroupService {
 
     @Transactional(readOnly = true)
     public List<GroupSummaryDto> searchGroups(String destination, LocalDate startDate, LocalDate endDate) {
-        List<TripGroup> groups = groupRepository.searchGroups(GroupStatus.OPEN, destination, startDate, endDate);
+        List<TripGroup> groups;
+        if (destination != null && !destination.isBlank()) {
+            groups = groupRepository.findByDestinationContainingIgnoreCaseAndStatusOrderByCreatedAtDesc(destination.trim(), GroupStatus.OPEN);
+        } else {
+            groups = groupRepository.findByStatusOrderByCreatedAtDesc(GroupStatus.OPEN);
+        }
 
         return groups.stream().map(g -> {
             int memberCount = membershipRepository.countByGroupIdAndStatus(g.getId(), MembershipStatus.ACCEPTED);
