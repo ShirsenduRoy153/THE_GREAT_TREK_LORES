@@ -57,6 +57,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         // Public Discovery / Profiles & Treks browsing
                         .requestMatchers("/api/users/*/profile").permitAll()
+                        .requestMatchers("/api/organizers/*/public-profile").permitAll()
                         .requestMatchers("/api/treks/**", "/api/groups/**").permitAll()
                         // WebSocket Handshake
                         .requestMatchers("/ws-chat/**").permitAll()

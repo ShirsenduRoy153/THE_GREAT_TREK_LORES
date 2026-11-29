@@ -27,10 +27,17 @@ public class OrganizerTrekDtos {
     public static class CreateOrganizerRequest {
         @NotBlank(message = "Organizer name is required")
         private String organizerName;
+        private String tagline;
         private String description;
         private String logoUrl;
+        private String bannerUrl;
         private String location;
         private String websiteUrl;
+        private String contactPhone;
+        private String contactEmail;
+        private String licenseNumber;
+        private Integer yearsInOperation;
+        private Integer successfulSummits;
     }
 
     @Data
@@ -41,11 +48,122 @@ public class OrganizerTrekDtos {
         private UUID id;
         private UUID ownerUserId;
         private String organizerName;
+        private String tagline;
         private String description;
         private String logoUrl;
+        private String bannerUrl;
         private String location;
         private String websiteUrl;
+        private String contactPhone;
+        private String contactEmail;
+        private String licenseNumber;
+        private Integer yearsInOperation;
+        private Integer successfulSummits;
+        private Double rating;
+        private Integer reviewCount;
         private VerificationStatus verificationStatus;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OrganizerGuideDto {
+        private UUID id;
+        private String name;
+        private String roleTitle;
+        private String certificationDetails;
+        private Integer experienceYears;
+        private String photoUrl;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CreateGuideRequest {
+        @NotBlank(message = "Guide name is required")
+        private String name;
+        private String roleTitle;
+        private String certificationDetails;
+        private Integer experienceYears;
+        private String photoUrl;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OrganizerGearItemDto {
+        private UUID id;
+        private String gearName;
+        private String category;
+        private String description;
+        private Boolean isIncluded;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CreateGearItemRequest {
+        @NotBlank(message = "Gear name is required")
+        private String gearName;
+        private String category;
+        private String description;
+        private Boolean isIncluded;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OrganizerCertificationDto {
+        private UUID id;
+        private String name;
+        private String issuingBody;
+        private Integer issuedYear;
+        private String certificateUrl;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CreateCertificationRequest {
+        @NotBlank(message = "Certification name is required")
+        private String name;
+        private String issuingBody;
+        private Integer issuedYear;
+        private String certificateUrl;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OrganizerProfileDetailDto {
+        private UUID id;
+        private UUID ownerUserId;
+        private String organizerName;
+        private String tagline;
+        private String description;
+        private String logoUrl;
+        private String bannerUrl;
+        private String location;
+        private String websiteUrl;
+        private String contactPhone;
+        private String contactEmail;
+        private String licenseNumber;
+        private Integer yearsInOperation;
+        private Integer successfulSummits;
+        private Double rating;
+        private Integer reviewCount;
+        private VerificationStatus verificationStatus;
+        private List<OrganizerGuideDto> guides;
+        private List<OrganizerGearItemDto> gearItems;
+        private List<OrganizerCertificationDto> certifications;
+        private List<TrekListingSummaryDto> activeTreks;
     }
 
     @Data

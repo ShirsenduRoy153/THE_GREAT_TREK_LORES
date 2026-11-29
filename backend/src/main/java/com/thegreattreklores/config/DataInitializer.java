@@ -27,7 +27,13 @@ import com.thegreattreklores.notification.entity.Notification;
 import com.thegreattreklores.notification.enums.NotificationType;
 import com.thegreattreklores.notification.repository.NotificationRepository;
 import com.thegreattreklores.organizer.entity.Organizer;
+import com.thegreattreklores.organizer.entity.OrganizerCertification;
+import com.thegreattreklores.organizer.entity.OrganizerGearItem;
+import com.thegreattreklores.organizer.entity.OrganizerGuide;
 import com.thegreattreklores.organizer.enums.VerificationStatus;
+import com.thegreattreklores.organizer.repository.OrganizerCertificationRepository;
+import com.thegreattreklores.organizer.repository.OrganizerGearItemRepository;
+import com.thegreattreklores.organizer.repository.OrganizerGuideRepository;
 import com.thegreattreklores.organizer.repository.OrganizerRepository;
 import com.thegreattreklores.trek.entity.TrekDeparture;
 import com.thegreattreklores.trek.entity.TrekListing;
@@ -76,6 +82,9 @@ public class DataInitializer implements CommandLineRunner {
     private final UserShowcasePhotoRepository showcasePhotoRepository;
     private final UserInstagramPostRepository instagramPostRepository;
     private final OrganizerRepository organizerRepository;
+    private final OrganizerGuideRepository organizerGuideRepository;
+    private final OrganizerGearItemRepository organizerGearItemRepository;
+    private final OrganizerCertificationRepository organizerCertificationRepository;
     private final TrekListingRepository trekListingRepository;
     private final TrekDepartureRepository trekDepartureRepository;
     private final TripGroupRepository tripGroupRepository;
@@ -91,7 +100,8 @@ public class DataInitializer implements CommandLineRunner {
     @Transactional
     public void run(String... args) {
         if (userRepository.findByEmail("trekker@demo.com").isPresent()) {
-            log.info("Demo database already initialized. Skipping seeding.");
+            log.info("Demo database already initialized. Checking organizer profile data enrichment...");
+            organizerRepository.findAll().forEach(this::enrichExistingOrganizer);
             return;
         }
 
@@ -297,20 +307,43 @@ public class DataInitializer implements CommandLineRunner {
         Organizer himalayanEscapes = organizerRepository.save(Organizer.builder()
                 .ownerUser(organizerUser)
                 .organizerName("Himalayan Escapes & Trails")
-                .description("Premier certified trekking agency with 12+ years of guiding through Garhwal and Himachal trails. Certified wilderness first-aid guides, 4-season tents, and high-altitude gear included.")
+                .tagline("IMF Recognized Himalayan Expedition Leaders & Safety Pioneers")
+                .description("Premier certified trekking agency with 12+ years of guiding through Garhwal and Himachal trails. Certified wilderness first-aid guides, 4-season tents, and high-altitude emergency gear included.")
+                .logoUrl("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=300&q=80")
+                .bannerUrl("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80")
                 .location("Dehradun, Uttarakhand")
                 .websiteUrl("https://himalayanescapes.example.com")
+                .contactPhone("+91 98765 43219")
+                .contactEmail("contact@himalayanescapes.example.com")
+                .licenseNumber("UK-TOURISM-EXP-2016-9812")
+                .yearsInOperation(12)
+                .successfulSummits(540)
+                .rating(4.95)
+                .reviewCount(218)
                 .verificationStatus(VerificationStatus.VERIFIED)
                 .build());
 
         Organizer alpineNomad = organizerRepository.save(Organizer.builder()
                 .ownerUser(alpineUser)
                 .organizerName("Alpine Nomad Expeditions")
+                .tagline("Boutique Small-Batch Expeditions & High-Altitude Crossovers")
                 .description("Boutique expedition team specializing in Hampta Pass, Chandratal, and Pin Parvati crossover treks. Small intimate batches with locally sourced organic food.")
+                .logoUrl("https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=300&q=80")
+                .bannerUrl("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80")
                 .location("Manali, Himachal Pradesh")
                 .websiteUrl("https://alpinenomad.example.com")
+                .contactPhone("+91 98765 88990")
+                .contactEmail("hello@alpinenomad.example.com")
+                .licenseNumber("HP-ADV-GUIDES-2020-410")
+                .yearsInOperation(6)
+                .successfulSummits(210)
+                .rating(4.90)
+                .reviewCount(84)
                 .verificationStatus(VerificationStatus.VERIFIED)
                 .build());
+
+        seedOrganizerDetails(himalayanEscapes);
+        seedOrganizerDetails(alpineNomad);
 
         // 5. Trek Listings & Departures
         TrekListing kedarkantha = trekListingRepository.save(TrekListing.builder()
@@ -556,5 +589,210 @@ public class DataInitializer implements CommandLineRunner {
                 .build());
 
         log.info("Demo database successfully initialized with users, organizers, treks, departures, groups, chats, and notifications.");
+    }
+
+    private void enrichExistingOrganizer(Organizer organizer) {
+        if (organizer.getOrganizerName().contains("Himalayan")) {
+            boolean updated = false;
+            if (organizer.getBannerUrl() == null) {
+                organizer.setBannerUrl("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80");
+                organizer.setLogoUrl("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=300&q=80");
+                organizer.setTagline("IMF Recognized Himalayan Expedition Leaders & Safety Pioneers");
+                organizer.setContactPhone("+91 98765 43219");
+                organizer.setContactEmail("contact@himalayanescapes.example.com");
+                organizer.setLicenseNumber("UK-TOURISM-EXP-2016-9812");
+                organizer.setYearsInOperation(12);
+                organizer.setSuccessfulSummits(540);
+                organizer.setRating(4.95);
+                organizer.setReviewCount(218);
+                updated = true;
+            }
+            if (updated) {
+                organizerRepository.save(organizer);
+            }
+            seedOrganizerDetails(organizer);
+        } else if (organizer.getOrganizerName().contains("Alpine")) {
+            boolean updated = false;
+            if (organizer.getBannerUrl() == null) {
+                organizer.setBannerUrl("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80");
+                organizer.setLogoUrl("https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=300&q=80");
+                organizer.setTagline("Boutique Small-Batch Expeditions & High-Altitude Crossovers");
+                organizer.setContactPhone("+91 98765 88990");
+                organizer.setContactEmail("hello@alpinenomad.example.com");
+                organizer.setLicenseNumber("HP-ADV-GUIDES-2020-410");
+                organizer.setYearsInOperation(6);
+                organizer.setSuccessfulSummits(210);
+                organizer.setRating(4.90);
+                organizer.setReviewCount(84);
+                updated = true;
+            }
+            if (updated) {
+                organizerRepository.save(organizer);
+            }
+            seedOrganizerDetails(organizer);
+        }
+    }
+
+    private void seedOrganizerDetails(Organizer organizer) {
+        if (organizerGuideRepository.findByOrganizerIdOrderByCreatedAtAsc(organizer.getId()).isEmpty()) {
+            if (organizer.getOrganizerName().contains("Himalayan")) {
+                organizerGuideRepository.save(OrganizerGuide.builder()
+                        .organizer(organizer)
+                        .name("Tenzing Negi")
+                        .roleTitle("Chief Expedition Leader")
+                        .certificationDetails("Advance Mountaineering Course (NIM) • IMF Certified High Altitude Leader")
+                        .experienceYears(14)
+                        .photoUrl("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80")
+                        .build());
+
+                organizerGuideRepository.save(OrganizerGuide.builder()
+                        .organizer(organizer)
+                        .name("Dr. Ananya Roy")
+                        .roleTitle("Wilderness Medicine Specialist")
+                        .certificationDetails("NOLS Wilderness First Responder (WFR) • High Altitude EMT")
+                        .experienceYears(7)
+                        .photoUrl("https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80")
+                        .build());
+
+                organizerGuideRepository.save(OrganizerGuide.builder()
+                        .organizer(organizer)
+                        .name("Rajesh Thakur")
+                        .roleTitle("Senior Technical Guide")
+                        .certificationDetails("Search & Rescue Certified (ABVIMAS) • Ice Route Specialist")
+                        .experienceYears(9)
+                        .photoUrl("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80")
+                        .build());
+            } else {
+                organizerGuideRepository.save(OrganizerGuide.builder()
+                        .organizer(organizer)
+                        .name("Vikramaditya Katoch")
+                        .roleTitle("Senior Alpine Trek Guide")
+                        .certificationDetails("Basic & Advance Mountaineering Course (HMI Darjeeling)")
+                        .experienceYears(8)
+                        .photoUrl("https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80")
+                        .build());
+
+                organizerGuideRepository.save(OrganizerGuide.builder()
+                        .organizer(organizer)
+                        .name("Karan Bodh")
+                        .roleTitle("Spiti Crossover Route Expert")
+                        .certificationDetails("Wilderness First Aid (WFA) • Native Lahaul Route Pioneer")
+                        .experienceYears(6)
+                        .photoUrl("https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80")
+                        .build());
+            }
+        }
+
+        if (organizerGearItemRepository.findByOrganizerIdOrderByCreatedAtAsc(organizer.getId()).isEmpty()) {
+            if (organizer.getOrganizerName().contains("Himalayan")) {
+                organizerGearItemRepository.save(OrganizerGearItem.builder()
+                        .organizer(organizer)
+                        .gearName("The North Face Mountain 25 (4-Season Expedition Tents)")
+                        .category("SHELTER")
+                        .description("Heavy-duty geodesic double-wall snow tents rated for sub-zero alpine blizzards.")
+                        .isIncluded(true)
+                        .build());
+
+                organizerGearItemRepository.save(OrganizerGearItem.builder()
+                        .organizer(organizer)
+                        .gearName("Medical Grade Mountain Oxygen Cylinders & Oximeters")
+                        .category("SAFETY")
+                        .description("Continuous flow portable emergency oxygen cylinders present at all high camps.")
+                        .isIncluded(true)
+                        .build());
+
+                organizerGearItemRepository.save(OrganizerGearItem.builder()
+                        .organizer(organizer)
+                        .gearName("Garmin InReach GPS Satellite SOS Messenger")
+                        .category("SAFETY")
+                        .description("2-way satellite communication directly linked to state disaster rescue dispatch.")
+                        .isIncluded(true)
+                        .build());
+
+                organizerGearItemRepository.save(OrganizerGearItem.builder()
+                        .organizer(organizer)
+                        .gearName("Black Diamond Technical Crampons & Climbing Helmets")
+                        .category("TECHNICAL")
+                        .description("UIAA/CE certified traction equipment and protective helmets for hard snow/ice.")
+                        .isIncluded(true)
+                        .build());
+
+                organizerGearItemRepository.save(OrganizerGearItem.builder()
+                        .organizer(organizer)
+                        .gearName("Insulated Alpine Dining Mess Tent & Clean Kitchen Setup")
+                        .category("COOKING")
+                        .description("Warm enclosed mess shelter with hygienic cooks serving high-calorie nutritious meals.")
+                        .isIncluded(true)
+                        .build());
+            } else {
+                organizerGearItemRepository.save(OrganizerGearItem.builder()
+                        .organizer(organizer)
+                        .gearName("MSR Hubba Hubba Ultralight Expedition Tents")
+                        .category("SHELTER")
+                        .description("Stormproof lightweight backpacking tents designed for fast alpine crossover travel.")
+                        .isIncluded(true)
+                        .build());
+
+                organizerGearItemRepository.save(OrganizerGearItem.builder()
+                        .organizer(organizer)
+                        .gearName("Hyperbaric Gamow Bag (Portable Altitude Chamber)")
+                        .category("SAFETY")
+                        .description("Emergency inflatable pressure chamber for rapid simulated descent during severe AMS.")
+                        .isIncluded(true)
+                        .build());
+
+                organizerGearItemRepository.save(OrganizerGearItem.builder()
+                        .organizer(organizer)
+                        .gearName("Automated External Defibrillator (AED) & Trauma Kit")
+                        .category("SAFETY")
+                        .description("Emergency cardiac and trauma medical pack carried with the expedition group.")
+                        .isIncluded(true)
+                        .build());
+            }
+        }
+
+        if (organizerCertificationRepository.findByOrganizerIdOrderByIssuedYearDesc(organizer.getId()).isEmpty()) {
+            if (organizer.getOrganizerName().contains("Himalayan")) {
+                organizerCertificationRepository.save(OrganizerCertification.builder()
+                        .organizer(organizer)
+                        .name("Indian Mountaineering Foundation (IMF) Recognized")
+                        .issuingBody("IMF New Delhi")
+                        .issuedYear(2016)
+                        .certificateUrl("https://example.com/certs/imf-he.pdf")
+                        .build());
+
+                organizerCertificationRepository.save(OrganizerCertification.builder()
+                        .organizer(organizer)
+                        .name("Adventure Tour Operators Association of India (ATOAI)")
+                        .issuingBody("ATOAI")
+                        .issuedYear(2018)
+                        .certificateUrl("https://example.com/certs/atoai-he.pdf")
+                        .build());
+
+                organizerCertificationRepository.save(OrganizerCertification.builder()
+                        .organizer(organizer)
+                        .name("Wilderness First Responder (WFR) - NOLS Certified")
+                        .issuingBody("NOLS Wilderness Medicine")
+                        .issuedYear(2021)
+                        .certificateUrl("https://example.com/certs/nols-he.pdf")
+                        .build());
+            } else {
+                organizerCertificationRepository.save(OrganizerCertification.builder()
+                        .organizer(organizer)
+                        .name("Himachal Pradesh Tourism Certified Operator")
+                        .issuingBody("HP Department of Tourism")
+                        .issuedYear(2020)
+                        .certificateUrl("https://example.com/certs/hp-an.pdf")
+                        .build());
+
+                organizerCertificationRepository.save(OrganizerCertification.builder()
+                        .organizer(organizer)
+                        .name("Leave No Trace (LNT) Master Educator")
+                        .issuingBody("LNT Center for Outdoor Ethics")
+                        .issuedYear(2022)
+                        .certificateUrl("https://example.com/certs/lnt-an.pdf")
+                        .build());
+            }
+        }
     }
 }

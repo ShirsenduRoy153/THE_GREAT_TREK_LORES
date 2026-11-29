@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, Calendar, MapPin, Flag } from 'lucide-react';
+import { X, Calendar, MapPin, Flag, ShieldCheck, ExternalLink } from 'lucide-react';
 import { apiClient, type ApiResponse } from '../api/client';
 import { ReportModal } from './ReportModal';
 import type { TrekListingDetail } from '../types/trek';
@@ -7,9 +7,10 @@ import type { TrekListingDetail } from '../types/trek';
 interface TrekDetailsModalProps {
   trekId: string | null;
   onClose: () => void;
+  onViewOrganizer?: (organizerId: string) => void;
 }
 
-export const TrekDetailsModal: React.FC<TrekDetailsModalProps> = ({ trekId, onClose }) => {
+export const TrekDetailsModal: React.FC<TrekDetailsModalProps> = ({ trekId, onClose, onViewOrganizer }) => {
   const [trek, setTrek] = useState<TrekListingDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [reportModalOpen, setReportModalOpen] = useState(false);
@@ -42,7 +43,18 @@ export const TrekDetailsModal: React.FC<TrekDetailsModalProps> = ({ trekId, onCl
                 <span className="text-xs bg-emerald-950 text-emerald-400 border border-emerald-800 px-2 py-0.5 rounded-full font-semibold">
                   {trek.difficulty}
                 </span>
-                <span className="text-xs text-slate-400">By {trek.organizer.organizerName}</span>
+                {onViewOrganizer ? (
+                  <button
+                    onClick={() => onViewOrganizer(trek.organizer.id)}
+                    className="text-xs text-brand-400 hover:text-brand-300 hover:underline flex items-center gap-1 font-medium"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>By {trek.organizer.organizerName}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </button>
+                ) : (
+                  <span className="text-xs text-slate-400">By {trek.organizer.organizerName}</span>
+                )}
               </div>
               <h2 className="text-2xl font-bold text-white">{trek.title}</h2>
               <div className="flex items-center gap-4 text-xs text-slate-400 mt-2">
@@ -89,6 +101,34 @@ export const TrekDetailsModal: React.FC<TrekDetailsModalProps> = ({ trekId, onCl
                   <p className="whitespace-pre-line leading-relaxed">{trek.description}</p>
                 </div>
               )}
+
+              {/* Verified Organizer Trust Card */}
+              <div className="bg-gradient-to-r from-surface-900 to-surface-850 border border-brand-500/30 rounded-xl p-4 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                      {trek.organizer.organizerName}
+                      <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-1.5 rounded">
+                        VERIFIED
+                      </span>
+                    </h5>
+                    <p className="text-[11px] text-surface-400 mt-0.5">
+                      IMF & Tourism Licensed • High Altitude Oxygen • Certified Medical Guides
+                    </p>
+                  </div>
+                </div>
+                {onViewOrganizer && (
+                  <button
+                    onClick={() => onViewOrganizer(trek.organizer.id)}
+                    className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-800 hover:bg-surface-700 text-brand-300 hover:text-white border border-surface-700 transition"
+                  >
+                    View Agency Profile →
+                  </button>
+                )}
+              </div>
 
               {/* Scheduled Departure Batches */}
               <div className="space-y-3">

@@ -12,6 +12,7 @@ interface GroupDetailsModalProps {
   onRefresh: () => void;
   onOpenChat?: (roomId?: string) => void;
   onViewProfile?: (userId: string) => void;
+  onViewOrganizer?: (organizerId: string) => void;
 }
 
 export const GroupDetailsModal: React.FC<GroupDetailsModalProps> = ({
@@ -20,6 +21,7 @@ export const GroupDetailsModal: React.FC<GroupDetailsModalProps> = ({
   onRefresh,
   onOpenChat,
   onViewProfile,
+  onViewOrganizer,
 }) => {
   const { user } = useAuth();
   const [group, setGroup] = useState<TripGroupDetail | null>(null);
@@ -378,7 +380,19 @@ export const GroupDetailsModal: React.FC<GroupDetailsModalProps> = ({
                             {c.initiatedBy === 'GROUP' ? 'Enquiry sent by Group' : 'Pitch from Organizer'}
                           </span>
                         </div>
-                        <h4 className="text-base font-bold text-white">{c.organizerName}</h4>
+                        {onViewOrganizer ? (
+                          <button
+                            onClick={() => onViewOrganizer(c.organizerId)}
+                            className="text-base font-bold text-white hover:text-brand-300 hover:underline flex items-center gap-1.5 text-left"
+                          >
+                            <span>{c.organizerName}</span>
+                            <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-1.5 py-0.2 rounded">
+                              VERIFIED AGENCY
+                            </span>
+                          </button>
+                        ) : (
+                          <h4 className="text-base font-bold text-white">{c.organizerName}</h4>
+                        )}
                       </div>
 
                       {group.isCurrentUserAdmin && (

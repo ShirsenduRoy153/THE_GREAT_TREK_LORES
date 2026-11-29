@@ -70,26 +70,32 @@
 
 ---
 
-### Phase 3: Trip Groups & Organizer Trek Listings
-- [x] **Database Setup (Tables 5–9):**
+### Phase 3: Trip Groups, Departures & Dedicated Organizer Profile Setup
+- [x] **Database Setup (Tables 7–12):**
   - [x] `trip_groups`: destination, preferred dates, flexibility, status.
   - [x] `group_memberships`: group_id, user_id, role (`ADMIN`, `MEMBER`), status (`PENDING`, `ACCEPTED`, `REJECTED`).
-  - [x] `organizers`: company name, logo, location, verification status.
+  - [x] `organizers`: company name, logo, banner, tagline, location, license number, years in operation, summits, rating, verification status.
+  - [x] `organizer_guides`: certified mountain guides & wilderness medics (name, role, certification, experience, photo).
+  - [x] `organizer_gear_items`: equipment & fleet catalog (4-season tents, emergency oxygen, satellite SOS, crampons).
+  - [x] `organizer_certifications`: government & alpine accreditations (IMF, ATOAI, NOLS, State Tourism).
   - [x] `trek_listings`: title, destination, difficulty, base price.
   - [x] `trek_departures`: listing_id, start/end dates, price, capacity, slots.
-- [x] **Backend Workflows:**
+- [x] **Backend Workflows & Organizer Profile:**
   - [x] Trip Groups: Create, browse, search by destination & dates, update status.
   - [x] Join Request Flow: Submit join request, Group Admin review & approval/rejection.
-  - [x] Organizer Listings: Create organizer profile, publish trek packages.
+  - [x] Organizer Public Profile: `GET /api/organizers/{organizerId}/public-profile` returning full agency credentials, verified badges, guide roster, fleet catalog, and active packages.
+  - [x] Agency Fleet & Guides CRUD: Endpoints for adding/removing guides, equipment, and certifications (`POST/DELETE /api/organizers/me/guides`, `/gear`, `/certifications`).
   - [x] Scheduled Departures: Add departure date batches with capacity limits & pricing.
   - [x] Date Overlap Matcher Query: Filter treks and companion groups whose dates coincide.
-- [x] **Frontend Group & Trek UI:**
+- [x] **Frontend Group, Trek & Dedicated Organizer Profile UI:**
   - [x] Discovery Feed with tabs: Companion Groups vs Trek Packages.
-  - [x] Destination filter search bar.
-  - [x] "Create Group" modal with validation and date flexibility toggle.
-  - [x] Group Details modal with confirmed companion roster, join button, and admin approvals.
-  - [x] Trek Package details with scheduled departure batch breakdown.
-  - [x] Live "Matching Organizers" tab inside group details highlighting overlapping departures.
+  - [x] "My Agency" Dashboard & Editor in navigation for logged-in organizers.
+  - [x] Dedicated `OrganizerProfileModal` featuring:
+    - [x] Mountain agency expedition banner, logo crest, and Government/IMF verified badges.
+    - [x] Trust metrics bar: Rating, Review count, Successful Summits, Years Operating, Safety rating.
+    - [x] 4 Tabs: `EXPEDITIONS` (live packages), `GUIDE ROSTER` (certified guides), `GEAR & FLEET` (tested equipment), `CREDENTIALS` (accreditations & emergency phone/email).
+    - [x] `EDIT AGENCY` tab for agency owners to update profile details and add new guides/gear directly.
+  - [x] Universal Organizer Discovery: Clickable agency names across Trek Feed, Trek Details, and Group Connection rosters.
 
 ---
 

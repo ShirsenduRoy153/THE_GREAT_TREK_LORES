@@ -177,17 +177,95 @@ Approve or reject a member request.
 ## 3. Organizers & Treks Module (`organizer` & `trek`)
 
 ### `POST /api/organizers`
-Create an organizer/agency profile.
+Create or update an organizer/agency profile.
 * **Access:** Authenticated (`ORGANIZER`)
 * **Request Body:**
 ```json
 {
-  "organizerName": "Himalayan Highs",
-  "description": "Certified Mountaineering Guides operating in Uttarakhand & Himachal.",
-  "location": "Dehradun, India",
-  "websiteUrl": "https://himalayanhighs.com"
+  "organizerName": "Himalayan Escapes & Trails",
+  "tagline": "IMF Recognized Himalayan Expedition Leaders & Safety Pioneers",
+  "description": "Premier certified trekking agency with 12+ years of guiding through Garhwal.",
+  "location": "Dehradun, Uttarakhand",
+  "websiteUrl": "https://himalayanescapes.example.com",
+  "contactPhone": "+91 98765 43219",
+  "contactEmail": "contact@himalayanescapes.example.com",
+  "licenseNumber": "UK-TOURISM-EXP-2016-9812",
+  "bannerUrl": "https://images.unsplash.com/.../banner.jpg",
+  "logoUrl": "https://images.unsplash.com/.../logo.jpg",
+  "yearsInOperation": 12,
+  "successfulSummits": 540
 }
 ```
+
+### `GET /api/organizers/{organizerId}/public-profile`
+Fetch full public profile of a verified mountain agency (includes guide roster, fleet catalog, certifications, and active packages).
+* **Access:** Public / Authenticated
+* **Response (200 OK):**
+```json
+{
+  "id": "uuid-here",
+  "organizerName": "Himalayan Escapes & Trails",
+  "tagline": "IMF Recognized Himalayan Expedition Leaders & Safety Pioneers",
+  "location": "Dehradun, Uttarakhand",
+  "rating": 4.95,
+  "reviewCount": 218,
+  "yearsInOperation": 12,
+  "successfulSummits": 540,
+  "verificationStatus": "VERIFIED",
+  "guides": [
+    {
+      "id": "uuid-guide-1",
+      "name": "Tenzing Negi",
+      "roleTitle": "Chief Expedition Leader",
+      "certificationDetails": "Advance Mountaineering Course (NIM)",
+      "experienceYears": 14,
+      "photoUrl": "https://images.unsplash.com/.../guide.jpg"
+    }
+  ],
+  "gearItems": [
+    {
+      "id": "uuid-gear-1",
+      "gearName": "The North Face Mountain 25 (4-Season Expedition Tents)",
+      "category": "SHELTER",
+      "description": "Sub-zero snow rated double-wall geodesic tents",
+      "isIncluded": true
+    }
+  ],
+  "certifications": [
+    {
+      "id": "uuid-cert-1",
+      "name": "Indian Mountaineering Foundation (IMF) Recognized",
+      "issuingBody": "IMF New Delhi",
+      "issuedYear": 2016
+    }
+  ],
+  "activeTreks": [...]
+}
+```
+
+### `POST /api/organizers/me/guides`
+Add a certified guide to the organizer's team roster.
+* **Access:** Authenticated (`ORGANIZER` self)
+
+### `DELETE /api/organizers/me/guides/{guideId}`
+Remove a guide from the organizer roster.
+* **Access:** Authenticated (`ORGANIZER` self)
+
+### `POST /api/organizers/me/gear`
+Add expedition equipment or safety hardware to the fleet inventory.
+* **Access:** Authenticated (`ORGANIZER` self)
+
+### `DELETE /api/organizers/me/gear/{gearId}`
+Remove an equipment item.
+* **Access:** Authenticated (`ORGANIZER` self)
+
+### `POST /api/organizers/me/certifications`
+Add a license or accreditation badge.
+* **Access:** Authenticated (`ORGANIZER` self)
+
+### `DELETE /api/organizers/me/certifications/{certId}`
+Delete a certification badge.
+* **Access:** Authenticated (`ORGANIZER` self)
 
 ### `POST /api/organizers/{organizerId}/treks`
 Publish a new trek listing.

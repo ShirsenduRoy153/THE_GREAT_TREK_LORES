@@ -41,6 +41,71 @@ public class TrekController {
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 
+    @GetMapping("/api/organizers/{organizerId}/public-profile")
+    @Operation(summary = "Get full public organizer profile", description = "View organizer credentials, verified badges, guide team, gear fleet, and published treks")
+    public ResponseEntity<ApiResponse<OrganizerProfileDetailDto>> getOrganizerPublicProfile(
+            @PathVariable UUID organizerId) {
+        OrganizerProfileDetailDto response = trekService.getOrganizerPublicProfile(organizerId);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @PostMapping("/api/organizers/me/guides")
+    @Operation(summary = "Add certified mountain guide")
+    public ResponseEntity<ApiResponse<OrganizerGuideDto>> addGuide(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @Valid @RequestBody CreateGuideRequest request) {
+        OrganizerGuideDto response = trekService.addGuide(currentUser.getId(), request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Mountain guide added", response));
+    }
+
+    @DeleteMapping("/api/organizers/me/guides/{guideId}")
+    @Operation(summary = "Delete mountain guide")
+    public ResponseEntity<Void> deleteGuide(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @PathVariable UUID guideId) {
+        trekService.deleteGuide(currentUser.getId(), guideId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/api/organizers/me/gear")
+    @Operation(summary = "Add equipment or fleet item")
+    public ResponseEntity<ApiResponse<OrganizerGearItemDto>> addGearItem(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @Valid @RequestBody CreateGearItemRequest request) {
+        OrganizerGearItemDto response = trekService.addGearItem(currentUser.getId(), request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Gear item added", response));
+    }
+
+    @DeleteMapping("/api/organizers/me/gear/{gearId}")
+    @Operation(summary = "Delete gear item")
+    public ResponseEntity<Void> deleteGearItem(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @PathVariable UUID gearId) {
+        trekService.deleteGearItem(currentUser.getId(), gearId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/api/organizers/me/certifications")
+    @Operation(summary = "Add safety certification or license")
+    public ResponseEntity<ApiResponse<OrganizerCertificationDto>> addCertification(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @Valid @RequestBody CreateCertificationRequest request) {
+        OrganizerCertificationDto response = trekService.addCertification(currentUser.getId(), request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Certification added", response));
+    }
+
+    @DeleteMapping("/api/organizers/me/certifications/{certId}")
+    @Operation(summary = "Delete certification")
+    public ResponseEntity<Void> deleteCertification(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @PathVariable UUID certId) {
+        trekService.deleteCertification(currentUser.getId(), certId);
+        return ResponseEntity.noContent().build();
+    }
+
     @PostMapping("/api/treks")
     @Operation(summary = "Publish trek listing", description = "Allows organizers to publish a trek package")
     public ResponseEntity<ApiResponse<TrekListingSummaryDto>> createTrek(

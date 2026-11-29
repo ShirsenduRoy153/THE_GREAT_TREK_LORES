@@ -79,6 +79,55 @@ export interface TrekDeparture {
   departureStatus: DepartureStatus;
 }
 
+export interface OrganizerGuide {
+  id: string;
+  name: string;
+  roleTitle?: string;
+  certificationDetails?: string;
+  experienceYears?: number;
+  photoUrl?: string;
+}
+
+export interface OrganizerGearItem {
+  id: string;
+  gearName: string;
+  category: 'SHELTER' | 'SAFETY' | 'TECHNICAL' | 'COOKING' | string;
+  description?: string;
+  isIncluded: boolean;
+}
+
+export interface OrganizerCertification {
+  id: string;
+  name: string;
+  issuingBody?: string;
+  issuedYear?: number;
+  certificateUrl?: string;
+}
+
+export interface OrganizerProfileDetail {
+  id: string;
+  ownerUserId: string;
+  organizerName: string;
+  tagline?: string;
+  description?: string;
+  logoUrl?: string;
+  bannerUrl?: string;
+  location?: string;
+  websiteUrl?: string;
+  contactPhone?: string;
+  contactEmail?: string;
+  licenseNumber?: string;
+  yearsInOperation?: number;
+  successfulSummits?: number;
+  rating?: number;
+  reviewCount?: number;
+  verificationStatus: string;
+  guides: OrganizerGuide[];
+  gearItems: OrganizerGearItem[];
+  certifications: OrganizerCertification[];
+  activeTreks: TrekListingSummary[];
+}
+
 export interface TrekListingDetail {
   id: string;
   organizer: {

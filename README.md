@@ -18,6 +18,17 @@ Built specifically as a **zero-cost, permanently live portfolio MVP**.
 
 ---
 
+## 🏔️ Core Platform Features
+
+1. **Dual Profile Archetypes:**
+   - **Trekker Profile (Solo & Companion):** Mountain cover banner, experience rings (`BEGINNER` $\rightarrow$ `EXPERT`), 5–6 curated summit showcase photos with full-screen lightbox, and linked Instagram Reels/Posts feed for zero-cloud-cost authentic mountain stories.
+   - **Dedicated Organizer Profile (Mountain Agencies):** Government & IMF verified badges, alpine trust metrics (summits, years operating, ratings), certified mountain guides roster, 4-season fleet & safety gear inventory, and active departure schedules.
+2. **Companion Groups & Date Matching:** Solo trekkers organize groups with date flexibility and auto-match with overlapping departures.
+3. **Dual-Room Chat & WebSocket:** Isolated companion planning room (`MAIN_GROUP`) vs organizer negotiation room (`ORGANIZER_DISCUSSION`).
+4. **Zero-Cost Architecture:** Free Vercel edge deployment, free Render container with 512MB RAM tuning, and serverless Neon PostgreSQL.
+
+---
+
 ## 🛠️ Technology Stack
 
 | Layer | Technology | Hosting / Service (Free Tier) |

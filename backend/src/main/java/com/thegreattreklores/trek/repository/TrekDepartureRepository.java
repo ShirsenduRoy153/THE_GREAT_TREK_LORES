@@ -18,6 +18,8 @@ public interface TrekDepartureRepository extends JpaRepository<TrekDeparture, UU
 
     List<TrekDeparture> findByTrekListingIdAndDepartureStatusOrderByStartDateAsc(UUID trekListingId, DepartureStatus status);
 
+    long countByTrekListingIdAndDepartureStatus(UUID trekListingId, DepartureStatus status);
+
     @Query("SELECT d FROM TrekDeparture d WHERE d.departureStatus = 'OPEN' AND d.availableSlots > 0 " +
            "AND (:destination IS NULL OR LOWER(d.trekListing.destination) LIKE LOWER(CONCAT('%', :destination, '%'))) " +
            "AND (d.startDate <= :groupEndDate AND d.endDate >= :groupStartDate) " +

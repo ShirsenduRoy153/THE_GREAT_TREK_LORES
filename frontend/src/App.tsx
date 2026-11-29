@@ -15,11 +15,13 @@ import {
   Layers,
   Inbox,
   MessageSquare,
+  ShieldCheck,
 } from 'lucide-react';
 import { checkHealth, apiClient, type ApiResponse, type HealthData } from './api/client';
 import { useAuth } from './context/AuthContext';
 import { AuthModal } from './components/AuthModal';
 import { ProfileModal } from './components/ProfileModal';
+import { OrganizerProfileModal } from './components/OrganizerProfileModal';
 import { CreateGroupModal } from './components/CreateGroupModal';
 import { GroupDetailsModal } from './components/GroupDetailsModal';
 import { TrekDetailsModal } from './components/TrekDetailsModal';
@@ -48,6 +50,8 @@ export function App() {
   const [profileModalUserId, setProfileModalUserId] = useState<string | null>(null);
   const [createGroupModalOpen, setCreateGroupModalOpen] = useState(false);
   const [organizerInboxOpen, setOrganizerInboxOpen] = useState(false);
+  const [organizerProfileOpen, setOrganizerProfileOpen] = useState(false);
+  const [selectedOrganizerId, setSelectedOrganizerId] = useState<string | null>(null);
   const [chatModalOpen, setChatModalOpen] = useState(false);
   const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
   const [selectedTrekId, setSelectedTrekId] = useState<string | null>(null);
@@ -136,13 +140,25 @@ export function App() {
                   <span>Chats</span>
                 </button>
                 {user.role === 'ORGANIZER' && (
-                  <button
-                    onClick={() => setOrganizerInboxOpen(true)}
-                    className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-400 px-3 py-1.5 rounded-lg transition"
-                  >
-                    <Inbox className="w-3.5 h-3.5" />
-                    <span>Inquiries</span>
-                  </button>
+                  <>
+                    <button
+                      onClick={() => {
+                        setSelectedOrganizerId(null);
+                        setOrganizerProfileOpen(true);
+                      }}
+                      className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 px-3 py-1.5 rounded-lg transition"
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>My Agency</span>
+                    </button>
+                    <button
+                      onClick={() => setOrganizerInboxOpen(true)}
+                      className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-400 px-3 py-1.5 rounded-lg transition"
+                    >
+                      <Inbox className="w-3.5 h-3.5" />
+                      <span>Inquiries</span>
+                    </button>
+                  </>
                 )}
                 <button
                   onClick={() => {
@@ -356,9 +372,23 @@ export function App() {
                       {trek.title}
                     </h3>
 
-                    <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                      <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span className="font-medium text-slate-300">{trek.destination}</span>
+                    <div className="flex items-center justify-between text-xs text-slate-400">
+                      <div className="flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span className="font-medium text-slate-300">{trek.destination}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedOrganizerId(trek.organizerId);
+                          setOrganizerProfileOpen(true);
+                        }}
+                        className="flex items-center gap-1 text-[11px] font-semibold text-brand-400 hover:text-brand-300 hover:underline"
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>{trek.organizerName}</span>
+                      </button>
                     </div>
 
                     <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
@@ -421,10 +451,32 @@ export function App() {
           setProfileModalUserId(userId);
           setProfileModalOpen(true);
         }}
+        onViewOrganizer={(orgId) => {
+          setSelectedGroupId(null);
+          setSelectedOrganizerId(orgId);
+          setOrganizerProfileOpen(true);
+        }}
       />
       <TrekDetailsModal
         trekId={selectedTrekId}
         onClose={() => setSelectedTrekId(null)}
+        onViewOrganizer={(orgId) => {
+          setSelectedTrekId(null);
+          setSelectedOrganizerId(orgId);
+          setOrganizerProfileOpen(true);
+        }}
+      />
+      <OrganizerProfileModal
+        isOpen={organizerProfileOpen}
+        onClose={() => {
+          setOrganizerProfileOpen(false);
+          setSelectedOrganizerId(null);
+        }}
+        organizerId={selectedOrganizerId || undefined}
+        onSelectTrek={(trekId) => {
+          setOrganizerProfileOpen(false);
+          setSelectedTrekId(trekId);
+        }}
       />
       <OrganizerInboxModal
         isOpen={organizerInboxOpen}
