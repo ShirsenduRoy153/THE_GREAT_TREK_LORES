@@ -76,4 +76,42 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Trek history added", response));
     }
+
+    @PostMapping("/me/showcase-photos")
+    @Operation(summary = "Add showcase photo", description = "Adds a summit or trail highlight photo to the profile (Max 6)")
+    public ResponseEntity<ApiResponse<ShowcasePhotoDto>> addShowcasePhoto(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @RequestBody CreateShowcasePhotoRequest request) {
+        ShowcasePhotoDto response = userService.addShowcasePhoto(currentUser.getId(), request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Showcase photo added", response));
+    }
+
+    @DeleteMapping("/me/showcase-photos/{photoId}")
+    @Operation(summary = "Delete showcase photo", description = "Removes a showcase photo from the profile")
+    public ResponseEntity<ApiResponse<Void>> deleteShowcasePhoto(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @PathVariable UUID photoId) {
+        userService.deleteShowcasePhoto(currentUser.getId(), photoId);
+        return ResponseEntity.ok(ApiResponse.success("Showcase photo removed", null));
+    }
+
+    @PostMapping("/me/instagram-posts")
+    @Operation(summary = "Link Instagram post or reel", description = "Links an Instagram post or reel URL to the trekker's profile")
+    public ResponseEntity<ApiResponse<InstagramPostDto>> addInstagramPost(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @RequestBody CreateInstagramPostRequest request) {
+        InstagramPostDto response = userService.addInstagramPost(currentUser.getId(), request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Instagram post linked", response));
+    }
+
+    @DeleteMapping("/me/instagram-posts/{postId}")
+    @Operation(summary = "Remove Instagram post or reel", description = "Unlinks an Instagram post or reel from the profile")
+    public ResponseEntity<ApiResponse<Void>> deleteInstagramPost(
+            @AuthenticationPrincipal UserPrincipal currentUser,
+            @PathVariable UUID postId) {
+        userService.deleteInstagramPost(currentUser.getId(), postId);
+        return ResponseEntity.ok(ApiResponse.success("Instagram post removed", null));
+    }
 }

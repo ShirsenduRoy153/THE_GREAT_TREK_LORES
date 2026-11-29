@@ -41,9 +41,11 @@
 ---
 
 ### Phase 2: Authentication, Roles & Profile Management
-- [x] **Database Setup (Tables 1–4):**
+- [x] **Database Setup (Tables 1–6):**
   - [x] `users`: email, password hash, role (`USER`, `ORGANIZER`, `ADMIN`), status.
-  - [x] `user_profiles`: display name, photo URL, bio, trek level.
+  - [x] `user_profiles`: display name, photo URL, cover photo URL, bio, trek level.
+  - [x] `user_showcase_photos`: 5–6 curated summit & trail showcase photos (photo_url, caption, display_order).
+  - [x] `user_instagram_posts`: linked Instagram reels / posts (post_url, caption, is_reel) for zero-cost story/reel sharing.
   - [x] `user_social_links`: platform, url, visibility (`PRIVATE`, `GROUP_MEMBERS`, `PUBLIC`).
   - [x] `user_trek_history`: trek name, location, dates, achievements.
 - [x] **Backend Auth & Security:**
@@ -51,12 +53,20 @@
   - [x] Endpoints: `/api/auth/register`, `/api/auth/login`, `/api/auth/me`.
   - [x] BCrypt password hashing.
   - [x] Profile CRUD endpoints (`/api/users/me/profile`, `/api/users/{userId}/profile`).
+  - [x] Showcase photos endpoints (`POST /api/users/me/showcase-photos`, `DELETE /api/users/me/showcase-photos/{photoId}`).
+  - [x] Instagram reels/posts endpoints (`POST /api/users/me/instagram-posts`, `DELETE /api/users/me/instagram-posts/{postId}`).
   - [x] Social links visibility enforcement on the backend.
-- [x] **Frontend Auth UI:**
+- [x] **Frontend Auth & Trekker Profile UI:**
   - [x] Register & Login modal with input validation and role selector.
   - [x] Instant 1-Click Demo Logins for recruiters (`Trekker`, `Organizer`, `Admin`).
   - [x] JWT storage and Axios request interceptor.
-  - [x] User Profile view and edit modal with field-level privacy toggles and trek history logger.
+  - [x] User Profile Modal with Mountain Cover banner, avatar with experience ring, bio, and stats.
+  - [x] 4 Profile Tabs:
+    - [x] `SHOWCASE`: Curated 5–6 high-altitude summit photos with interactive Lightbox.
+    - [x] `REELS`: Linked Instagram Reels & Posts feed for zero-cloud-cost authentic trail stories.
+    - [x] `TREKS`: Verified trek history and privacy-controlled social links.
+    - [x] `EDIT`: Profile editor for cover photo, DP, bio, experience level, and social links.
+  - [x] Companion Inspection: Clickable companion avatars/names across group rosters opening full Trekker Profile.
 
 ---
 

@@ -59,6 +59,7 @@ Fetch public profile of a trekker.
   "userId": "uuid-here",
   "displayName": "Alex Rivers",
   "profilePhotoUrl": "https://res.cloudinary.com/.../avatar.jpg",
+  "coverPhotoUrl": "https://images.unsplash.com/.../mountain-cover.jpg",
   "location": "Bengaluru, India",
   "occupation": "Software Engineer",
   "bio": "Avid Himalayan trekker.",
@@ -66,6 +67,22 @@ Fetch public profile of a trekker.
   "socialLinks": [
     { "platform": "INSTAGRAM", "url": "https://instagram.com/alex" },
     { "platform": "WHATSAPP", "url": "+919876543210" }
+  ],
+  "showcasePhotos": [
+    {
+      "id": "uuid-photo-1",
+      "photoUrl": "https://images.unsplash.com/.../summit.jpg",
+      "caption": "Kedarkantha Summit at 12,500ft",
+      "displayOrder": 0
+    }
+  ],
+  "instagramPosts": [
+    {
+      "id": "uuid-post-1",
+      "postUrl": "https://www.instagram.com/reel/Cx9AbCdEfGh/",
+      "caption": "Summit ridge snow blizzard push! ❄️🏔️",
+      "isReel": true
+    }
   ],
   "trekHistory": [
     { "trekName": "Hampta Pass", "startDate": "2024-06-12", "endDate": "2024-06-17" }
@@ -75,8 +92,43 @@ Fetch public profile of a trekker.
 *(Note: WhatsApp link is only included if requester is an approved group companion of this user).*
 
 ### `PUT /api/users/me/profile`
-Update own profile details.
+Update own profile details (displayName, profilePhotoUrl, coverPhotoUrl, location, occupation, bio, trekkingExperienceLevel).
 * **Access:** Authenticated (Self)
+
+### `POST /api/users/me/showcase-photos`
+Add a curated summit/trail showcase photo (enforces max 6 limit).
+* **Access:** Authenticated (Self)
+* **Request Body:**
+```json
+{
+  "photoUrl": "https://images.unsplash.com/.../ridge.jpg",
+  "caption": "Traversing the Rohtang Ridge",
+  "displayOrder": 1
+}
+```
+* **Response (200 OK):** `ShowcasePhotoDto`
+
+### `DELETE /api/users/me/showcase-photos/{photoId}`
+Delete a showcase photo.
+* **Access:** Authenticated (Self)
+* **Response (204 No Content)**
+
+### `POST /api/users/me/instagram-posts`
+Link an Instagram reel or post to display in the profile stories/reels feed without server storage burden.
+* **Access:** Authenticated (Self)
+* **Request Body:**
+```json
+{
+  "postUrl": "https://www.instagram.com/reel/Cx9AbCdEfGh/",
+  "caption": "Summit ridge push! ❄️🏔️"
+}
+```
+* **Response (200 OK):** `InstagramPostDto`
+
+### `DELETE /api/users/me/instagram-posts/{postId}`
+Remove a linked Instagram post/reel.
+* **Access:** Authenticated (Self)
+* **Response (204 No Content)`
 
 ---
 

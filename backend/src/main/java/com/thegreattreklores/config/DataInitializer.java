@@ -38,6 +38,8 @@ import com.thegreattreklores.trek.repository.TrekDepartureRepository;
 import com.thegreattreklores.trek.repository.TrekListingRepository;
 import com.thegreattreklores.user.entity.User;
 import com.thegreattreklores.user.entity.UserProfile;
+import com.thegreattreklores.user.entity.UserShowcasePhoto;
+import com.thegreattreklores.user.entity.UserInstagramPost;
 import com.thegreattreklores.user.entity.UserSocialLink;
 import com.thegreattreklores.user.entity.UserTrekHistory;
 import com.thegreattreklores.user.enums.AccountStatus;
@@ -47,6 +49,8 @@ import com.thegreattreklores.user.enums.UserRole;
 import com.thegreattreklores.user.enums.VisibilityLevel;
 import com.thegreattreklores.user.repository.UserProfileRepository;
 import com.thegreattreklores.user.repository.UserRepository;
+import com.thegreattreklores.user.repository.UserShowcasePhotoRepository;
+import com.thegreattreklores.user.repository.UserInstagramPostRepository;
 import com.thegreattreklores.user.repository.UserSocialLinkRepository;
 import com.thegreattreklores.user.repository.UserTrekHistoryRepository;
 import lombok.RequiredArgsConstructor;
@@ -69,6 +73,8 @@ public class DataInitializer implements CommandLineRunner {
     private final UserProfileRepository userProfileRepository;
     private final UserSocialLinkRepository userSocialLinkRepository;
     private final UserTrekHistoryRepository userTrekHistoryRepository;
+    private final UserShowcasePhotoRepository showcasePhotoRepository;
+    private final UserInstagramPostRepository instagramPostRepository;
     private final OrganizerRepository organizerRepository;
     private final TrekListingRepository trekListingRepository;
     private final TrekDepartureRepository trekDepartureRepository;
@@ -139,6 +145,7 @@ public class DataInitializer implements CommandLineRunner {
                 .user(trekker)
                 .displayName("Aarav Sharma")
                 .profilePhotoUrl("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80")
+                .coverPhotoUrl("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80")
                 .location("Bengaluru, Karnataka")
                 .occupation("Software Engineer")
                 .bio("Solo trekker passionate about high-altitude Himalayan summits and astrophotography.")
@@ -149,6 +156,7 @@ public class DataInitializer implements CommandLineRunner {
                 .user(companion)
                 .displayName("Priya Patel")
                 .profilePhotoUrl("https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80")
+                .coverPhotoUrl("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80")
                 .location("Mumbai, Maharashtra")
                 .occupation("Product Designer")
                 .bio("Weekend trail explorer looking for friendly companion groups to tackle winter treks.")
@@ -225,6 +233,64 @@ public class DataInitializer implements CommandLineRunner {
                 .startDate(LocalDate.of(2024, 5, 1))
                 .endDate(LocalDate.of(2024, 5, 3))
                 .description("Beautiful ridge camp under the Dhauladhar peaks.")
+                .build());
+
+        // 3b. Showcase Photos (5-6 Curated Best Summit Highlights)
+        showcasePhotoRepository.save(UserShowcasePhoto.builder()
+                .user(trekker)
+                .photoUrl("https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=80")
+                .caption("Sunrise Summit at Kedarkantha Peak (12,500 ft)")
+                .displayOrder(1)
+                .build());
+
+        showcasePhotoRepository.save(UserShowcasePhoto.builder()
+                .user(trekker)
+                .photoUrl("https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80")
+                .caption("Winter Camp at Juda Ka Talab")
+                .displayOrder(2)
+                .build());
+
+        showcasePhotoRepository.save(UserShowcasePhoto.builder()
+                .user(trekker)
+                .photoUrl("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80")
+                .caption("Night sky over the Garhwal alpine ridge")
+                .displayOrder(3)
+                .build());
+
+        showcasePhotoRepository.save(UserShowcasePhoto.builder()
+                .user(trekker)
+                .photoUrl("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80")
+                .caption("Frozen glacial stream near basecamp")
+                .displayOrder(4)
+                .build());
+
+        showcasePhotoRepository.save(UserShowcasePhoto.builder()
+                .user(trekker)
+                .photoUrl("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80")
+                .caption("Swargarohini massif in morning mist")
+                .displayOrder(5)
+                .build());
+
+        // 3c. Linked Instagram Reels & Posts (Zero Server Bandwidth)
+        instagramPostRepository.save(UserInstagramPost.builder()
+                .user(trekker)
+                .postUrl("https://www.instagram.com/reel/C8qY12345/")
+                .caption("Final ridge ascent to Kedarkantha Summit at -5°C 🏔️")
+                .isReel(true)
+                .build());
+
+        instagramPostRepository.save(UserInstagramPost.builder()
+                .user(trekker)
+                .postUrl("https://www.instagram.com/p/C6zX98765/")
+                .caption("Camping under the Milky Way at 11,000 ft ✨")
+                .isReel(false)
+                .build());
+
+        instagramPostRepository.save(UserInstagramPost.builder()
+                .user(companion)
+                .postUrl("https://www.instagram.com/reel/C5bA43210/")
+                .caption("Crossing the boulder fields of Triund with the weekend crew 🌲")
+                .isReel(true)
                 .build());
 
         // 4. Organizers

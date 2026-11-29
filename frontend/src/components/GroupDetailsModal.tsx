@@ -11,9 +11,16 @@ interface GroupDetailsModalProps {
   onClose: () => void;
   onRefresh: () => void;
   onOpenChat?: (roomId?: string) => void;
+  onViewProfile?: (userId: string) => void;
 }
 
-export const GroupDetailsModal: React.FC<GroupDetailsModalProps> = ({ groupId, onClose, onRefresh, onOpenChat }) => {
+export const GroupDetailsModal: React.FC<GroupDetailsModalProps> = ({
+  groupId,
+  onClose,
+  onRefresh,
+  onOpenChat,
+  onViewProfile,
+}) => {
   const { user } = useAuth();
   const [group, setGroup] = useState<TripGroupDetail | null>(null);
   const [matchingDepartures, setMatchingDepartures] = useState<TrekDeparture[]>([]);
@@ -270,21 +277,25 @@ export const GroupDetailsModal: React.FC<GroupDetailsModalProps> = ({ groupId, o
                   {acceptedMembers.map((m) => (
                     <div
                       key={m.membershipId}
-                      className="flex items-center gap-3 bg-slate-800/60 border border-slate-700/60 p-3 rounded-xl"
+                      onClick={() => onViewProfile?.(m.userId)}
+                      className="flex items-center gap-3 bg-slate-800/60 border border-slate-700/60 hover:border-emerald-500/50 p-3 rounded-xl cursor-pointer transition group"
+                      title="Click to view trekker profile, summit photos & reels"
                     >
-                      <div className="w-9 h-9 rounded-full bg-emerald-950 border border-emerald-800 flex items-center justify-center font-bold text-emerald-400 text-sm">
+                      <div className="w-9 h-9 rounded-full bg-emerald-950 border border-emerald-800 flex items-center justify-center font-bold text-emerald-400 text-sm group-hover:scale-105 transition">
                         {m.displayName.charAt(0).toUpperCase()}
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="font-medium text-white text-sm">{m.displayName}</span>
+                          <span className="font-medium text-white text-sm group-hover:text-emerald-400 transition">
+                            {m.displayName}
+                          </span>
                           {m.role === 'ADMIN' && (
                             <span className="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800 px-1.5 py-0.2 rounded font-semibold">
                               Admin
                             </span>
                           )}
                         </div>
-                        <span className="text-xs text-slate-400">{m.experienceLevel}</span>
+                        <span className="text-xs text-slate-400">{m.experienceLevel} • View Profile ↗</span>
                       </div>
                     </div>
                   ))}

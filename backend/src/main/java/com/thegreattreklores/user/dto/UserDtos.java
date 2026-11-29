@@ -25,12 +25,15 @@ public class UserDtos {
         private UserRole role;
         private String displayName;
         private String profilePhotoUrl;
+        private String coverPhotoUrl;
         private String location;
         private String occupation;
         private String bio;
         private ExperienceLevel trekkingExperienceLevel;
         private List<SocialLinkDto> socialLinks;
         private List<TrekHistoryDto> trekHistory;
+        private List<ShowcasePhotoDto> showcasePhotos;
+        private List<InstagramPostDto> instagramPosts;
     }
 
     @Data
@@ -40,10 +43,54 @@ public class UserDtos {
     public static class UpdateProfileRequest {
         private String displayName;
         private String profilePhotoUrl;
+        private String coverPhotoUrl;
         private String location;
         private String occupation;
         private String bio;
         private ExperienceLevel trekkingExperienceLevel;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ShowcasePhotoDto {
+        private UUID id;
+        private String photoUrl;
+        private String caption;
+        private Integer displayOrder;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CreateShowcasePhotoRequest {
+        private String photoUrl;
+        private String caption;
+        private Integer displayOrder;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class InstagramPostDto {
+        private UUID id;
+        private String postUrl;
+        private String caption;
+        private Boolean isReel;
+        private java.time.Instant createdAt;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CreateInstagramPostRequest {
+        private String postUrl;
+        private String caption;
+        private Boolean isReel;
     }
 
     @Data

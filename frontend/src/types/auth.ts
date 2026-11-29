@@ -29,16 +29,34 @@ export interface TrekHistory {
   description?: string;
 }
 
+export interface ShowcasePhoto {
+  id: string;
+  photoUrl: string;
+  caption?: string;
+  displayOrder?: number;
+}
+
+export interface InstagramPost {
+  id: string;
+  postUrl: string;
+  caption?: string;
+  isReel: boolean;
+  createdAt?: string;
+}
+
 export interface UserProfileData {
   userId: string;
   email: string;
   role: UserRole;
   displayName: string;
   profilePhotoUrl?: string;
+  coverPhotoUrl?: string;
   location?: string;
   occupation?: string;
   bio?: string;
   trekkingExperienceLevel: ExperienceLevel;
   socialLinks: SocialLink[];
   trekHistory: TrekHistory[];
+  showcasePhotos?: ShowcasePhoto[];
+  instagramPosts?: InstagramPost[];
 }

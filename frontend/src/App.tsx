@@ -45,6 +45,7 @@ export function App() {
   // Modal States
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [profileModalUserId, setProfileModalUserId] = useState<string | null>(null);
   const [createGroupModalOpen, setCreateGroupModalOpen] = useState(false);
   const [organizerInboxOpen, setOrganizerInboxOpen] = useState(false);
   const [chatModalOpen, setChatModalOpen] = useState(false);
@@ -144,7 +145,10 @@ export function App() {
                   </button>
                 )}
                 <button
-                  onClick={() => setProfileModalOpen(true)}
+                  onClick={() => {
+                    setProfileModalUserId(null);
+                    setProfileModalOpen(true);
+                  }}
                   className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-3 py-1.5 rounded-lg transition"
                 >
                   <User className="w-3.5 h-3.5 text-emerald-400" />
@@ -395,7 +399,14 @@ export function App() {
 
       {/* Modals */}
       <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
-      <ProfileModal isOpen={profileModalOpen} onClose={() => setProfileModalOpen(false)} />
+      <ProfileModal
+        isOpen={profileModalOpen}
+        onClose={() => {
+          setProfileModalOpen(false);
+          setProfileModalUserId(null);
+        }}
+        targetUserId={profileModalUserId}
+      />
       <CreateGroupModal
         isOpen={createGroupModalOpen}
         onClose={() => setCreateGroupModalOpen(false)}
@@ -406,6 +417,10 @@ export function App() {
         onClose={() => setSelectedGroupId(null)}
         onRefresh={loadData}
         onOpenChat={() => setChatModalOpen(true)}
+        onViewProfile={(userId) => {
+          setProfileModalUserId(userId);
+          setProfileModalOpen(true);
+        }}
       />
       <TrekDetailsModal
         trekId={selectedTrekId}

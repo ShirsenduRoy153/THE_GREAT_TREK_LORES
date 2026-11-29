@@ -3,11 +3,15 @@ package com.thegreattreklores.user.service;
 import com.thegreattreklores.user.dto.UserDtos.*;
 import com.thegreattreklores.user.entity.User;
 import com.thegreattreklores.user.entity.UserProfile;
+import com.thegreattreklores.user.entity.UserShowcasePhoto;
+import com.thegreattreklores.user.entity.UserInstagramPost;
 import com.thegreattreklores.user.entity.UserSocialLink;
 import com.thegreattreklores.user.entity.UserTrekHistory;
 import com.thegreattreklores.user.enums.VisibilityLevel;
 import com.thegreattreklores.user.repository.UserProfileRepository;
 import com.thegreattreklores.user.repository.UserRepository;
+import com.thegreattreklores.user.repository.UserShowcasePhotoRepository;
+import com.thegreattreklores.user.repository.UserInstagramPostRepository;
 import com.thegreattreklores.user.repository.UserSocialLinkRepository;
 import com.thegreattreklores.user.repository.UserTrekHistoryRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +30,8 @@ public class UserService {
     private final UserProfileRepository userProfileRepository;
     private final UserSocialLinkRepository socialLinkRepository;
     private final UserTrekHistoryRepository trekHistoryRepository;
+    private final UserShowcasePhotoRepository showcasePhotoRepository;
+    private final UserInstagramPostRepository instagramPostRepository;
 
     @Transactional(readOnly = true)
     public ProfileResponse getProfile(UUID targetUserId, UUID viewerUserId) {
@@ -68,18 +74,40 @@ public class UserService {
                         .build())
                 .collect(Collectors.toList());
 
+        List<ShowcasePhotoDto> showcasePhotos = showcasePhotoRepository.findByUserIdOrderByDisplayOrderAsc(targetUserId).stream()
+                .map(p -> ShowcasePhotoDto.builder()
+                        .id(p.getId())
+                        .photoUrl(p.getPhotoUrl())
+                        .caption(p.getCaption())
+                        .displayOrder(p.getDisplayOrder())
+                        .build())
+                .collect(Collectors.toList());
+
+        List<InstagramPostDto> instagramPosts = instagramPostRepository.findByUserIdOrderByCreatedAtDesc(targetUserId).stream()
+                .map(i -> InstagramPostDto.builder()
+                        .id(i.getId())
+                        .postUrl(i.getPostUrl())
+                        .caption(i.getCaption())
+                        .isReel(i.getIsReel())
+                        .createdAt(i.getCreatedAt())
+                        .build())
+                .collect(Collectors.toList());
+
         return ProfileResponse.builder()
                 .userId(user.getId())
                 .email(user.getEmail())
                 .role(user.getRole())
                 .displayName(profile.getDisplayName())
                 .profilePhotoUrl(profile.getProfilePhotoUrl())
+                .coverPhotoUrl(profile.getCoverPhotoUrl())
                 .location(profile.getLocation())
                 .occupation(profile.getOccupation())
                 .bio(profile.getBio())
                 .trekkingExperienceLevel(profile.getTrekkingExperienceLevel())
                 .socialLinks(visibleLinks)
                 .trekHistory(trekHistory)
+                .showcasePhotos(showcasePhotos)
+                .instagramPosts(instagramPosts)
                 .build();
     }
 
@@ -96,6 +124,9 @@ public class UserService {
         }
         if (request.getProfilePhotoUrl() != null) {
             profile.setProfilePhotoUrl(request.getProfilePhotoUrl());
+        }
+        if (request.getCoverPhotoUrl() != null) {
+            profile.setCoverPhotoUrl(request.getCoverPhotoUrl());
         }
         if (request.getLocation() != null) {
             profile.setLocation(request.getLocation());
@@ -172,5 +203,90 @@ public class UserService {
                 .endDate(trek.getEndDate())
                 .description(trek.getDescription())
                 .build();
+    }
+
+    @Transactional
+    public ShowcasePhotoDto addShowcasePhoto(UUID userId, CreateShowcasePhotoRequest request) {
+        if (request.getPhotoUrl() == null || request.getPhotoUrl().isBlank()) {
+            throw new IllegalArgumentException("Photo URL is required");
+        }
+
+        long currentCount = showcasePhotoRepository.countByUserId(userId);
+        if (currentCount >= 6) {
+            throw new IllegalStateException("Maximum of 6 showcase photos allowed. Please delete one before adding another.");
+        }
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        UserShowcasePhoto photo = UserShowcasePhoto.builder()
+                .user(user)
+                .photoUrl(request.getPhotoUrl().trim())
+                .caption(request.getCaption())
+                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : (int) currentCount + 1)
+                .build();
+
+        photo = showcasePhotoRepository.save(photo);
+
+        return ShowcasePhotoDto.builder()
+                .id(photo.getId())
+                .photoUrl(photo.getPhotoUrl())
+                .caption(photo.getCaption())
+                .displayOrder(photo.getDisplayOrder())
+                .build();
+    }
+
+    @Transactional
+    public void deleteShowcasePhoto(UUID userId, UUID photoId) {
+        UserShowcasePhoto photo = showcasePhotoRepository.findById(photoId)
+                .orElseThrow(() -> new IllegalArgumentException("Showcase photo not found"));
+
+        if (!photo.getUser().getId().equals(userId)) {
+            throw new SecurityException("Unauthorized to delete this photo");
+        }
+
+        showcasePhotoRepository.delete(photo);
+    }
+
+    @Transactional
+    public InstagramPostDto addInstagramPost(UUID userId, CreateInstagramPostRequest request) {
+        if (request.getPostUrl() == null || request.getPostUrl().isBlank()) {
+            throw new IllegalArgumentException("Instagram URL is required");
+        }
+
+        String url = request.getPostUrl().trim();
+        boolean isReel = request.getIsReel() != null ? request.getIsReel() : (url.contains("/reel/") || url.contains("/reels/"));
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        UserInstagramPost post = UserInstagramPost.builder()
+                .user(user)
+                .postUrl(url)
+                .caption(request.getCaption())
+                .isReel(isReel)
+                .build();
+
+        post = instagramPostRepository.save(post);
+
+        return InstagramPostDto.builder()
+                .id(post.getId())
+                .postUrl(post.getPostUrl())
+                .caption(post.getCaption())
+                .isReel(post.getIsReel())
+                .createdAt(post.getCreatedAt())
+                .build();
+    }
+
+    @Transactional
+    public void deleteInstagramPost(UUID userId, UUID postId) {
+        UserInstagramPost post = instagramPostRepository.findById(postId)
+                .orElseThrow(() -> new IllegalArgumentException("Instagram post not found"));
+
+        if (!post.getUser().getId().equals(userId)) {
+            throw new SecurityException("Unauthorized to delete this Instagram link");
+        }
+
+        instagramPostRepository.delete(post);
     }
 }

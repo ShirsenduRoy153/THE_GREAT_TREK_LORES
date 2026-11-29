@@ -30,6 +30,9 @@ public class UserProfile extends BaseEntity {
     @Column(name = "profile_photo_url", length = 500)
     private String profilePhotoUrl;
 
+    @Column(name = "cover_photo_url", length = 500)
+    private String coverPhotoUrl;
+
     @Column(length = 100)
     private String location;
 
